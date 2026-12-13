@@ -1,0 +1,136 @@
+@font-face {
+    font-family: 'TtangsBudaeJjigae';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2212@1.0/TTTtangsbudaejjigaeL.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TtangsBudaeJjigae';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2212@1.0/TTTtangsbudaejjigaeM.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TtangsBudaeJjigae';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2212@1.0/TTTtangsbudaejjigaeB.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'YeogiOttaeJalnan';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TMoneyDungunbaram';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWindRegular.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TMoneyDungunbaram';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWindExtraBold.woff') format('woff');
+    font-weight: 800;
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: 'Juache';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/BMJUA.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+
+.inner{
+    max-width:1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+body{
+    
+    height: auto;
+	background-color: rgb(242, 235, 222);
+    margin: 0;
+    
+}
+
+a{
+    text-decoration: none;
+}
+
+.box3{
+    background-color: #fff;
+    width: 460px;
+    height: 440px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;              /* 추가 */
+    flex-direction: column;     /* 추가 */
+}
+
+.box4{
+
+    background-color: #fff;
+    width: 440px;
+    height: 180px;
+    border-radius: 20px;
+
+}
+
+.button{
+    width:80px ;
+    height:30px ;
+    background-color: rgb(242, 235, 222);
+    border-radius: 8px;
+   
+    
+}
+
+.font3{
+    font-family: 'Juache';
+    font-size: 18px;
+}
+
+.font4{
+    font-family:'TtangsBudaeJjigae', sans-serif;
+    font-weight: 700;;
+    font-size: 33px;
+}
+
+
+.ad1, .ad2, .ad3{
+    position: relative;
+}
+
+.go{
+    position: absolute;
+    top:100px;
+    left: 180px;
+    width: 80px;
+	height: 80px;
+    background-color: rgba(255, 255, 255, 0.5); 
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.go::after{
+    content: "▶\FE0E";
+    color: #fff;
+    opacity: 0.3;
+    font-size: 50px;
+    padding-bottom: 17px;
+    padding-left: 8px;
+ 
+}
+

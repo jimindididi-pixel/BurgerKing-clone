@@ -1,0 +1,982 @@
+/*head*/
+
+
+
+#head_layout{
+  background-color: rgb(242, 235, 222);
+  width: 100%;
+  z-index: 1000;
+  position: fixed;
+  top: 0;      /* 상단 고정 위치를 명확히 지정 */
+  left: 0;     /* 좌측 기준점을 명확히 지정 */
+}
+
+
+#head_layout .inner {
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100px;/*두께*/
+		
+		background-color: rgb(242, 235, 222);
+}
+
+
+
+#head_layout>.inner .logo img{
+	width: 200px;
+	height: 24px;
+}
+
+
+/* 메뉴 전체 영역 */
+#head_layout>.inner .menu {
+    display: flex;
+    align-items: center; /* 세로 가운데 정렬 */
+    flex: 1; /* 부모인 .inner에서 남은 공간을 차지 -> 로고가 사용한 공간 외는 전부 메뉴가 사용 */
+		height:100%;/*부모인 .inner의 높이(100px)를 그대로 사용한다는 의미*/
+}
+
+/* 메뉴 글자 */
+#head_layout>.inner .menu .main-menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 70px;
+    margin: 0 auto; /* 좌우 마진을 auto로 설정하여 가운데 정렬 */
+	padding:0; /* ul 기본 패딩 제거 */
+    white-space: nowrap;
+
+	font-family: 'TtangsBudaeJjigae', sans-serif;
+    font-weight: 700;
+	height: 100%; /* 메인메뉴 li를 헤더 높이만큼 늘려서, 서브메뉴가 헤더 바로 아래에 붙게 함 */
+}
+
+.hangul> a{
+	position: relative;
+	top:-2px;
+}
+
+
+/* 글자 색상 */
+#head_layout>.inner .menu a {
+    color: #472518;
+	font-size: 17px;
+		
+}
+
+#head_layout>.inner .menu .main-menu > li {
+    position: relative;      /* 서브메뉴 위치의 기준점 */
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+
+
+/*메뉴 호버*/
+#head_layout>.inner .menu a:hover{
+
+	color:#d62300;
+}
+
+/* 서브메뉴호버 */
+.sub-menu li:hover{
+	color: #fff !important;
+}
+
+
+/* QR코드와 채용사이트, 아이콘 */
+#head_layout>.inner .menu .qr {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+}
+
+.material-symbols-outlined{
+
+	color:rgb(242, 235, 222);
+}
+
+/*채용사이트*/
+
+#head_layout>.inner .menu .qr .recr{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap:5px;
+	padding: 5px 14px;
+
+}
+
+
+#head_layout>.inner .menu .qr .recr .site{
+	font-family: 'Juache', sans-serif;
+	font-size: 14px;
+	color:rgb(242, 235, 222);
+}
+
+
+
+
+.font1{
+
+	font-family: 'TtangsBudaeJjigae', sans-serif;
+    font-weight: 700;
+	
+}
+
+/*가맹안내 바로가기*/
+.font2{
+
+		font-family: 'Juache', sans-serif;
+
+		font-size: 15px !important;
+		color:rgb(242, 235, 222);
+}
+
+
+
+
+/* 서브메뉴 박스 */
+.sub-menu {
+    display: none;           /* 평소엔 숨김 */
+    position: absolute;
+    top: 100%;               /* li(=헤더) 바로 아래 */
+    left: 50%;
+    transform: translateX(-50%);   /* 메인메뉴 글자 기준 가운데 정렬 */
+
+    gap: 25px;               /* 서브메뉴 항목 사이 간격 */
+    margin: 0;
+    padding: 15px 30px;
+    list-style: none;
+    white-space: nowrap;     /* 글자 줄바꿈 방지 */
+
+    background-color: #472518;  /* 박스 배경 */
+    border-radius: 40px;
+   
+}
+
+/* 마우스를 올리면 가로로 펼침 */
+.has-sub:hover .sub-menu {
+    display: flex;
+}
+
+/* 서브메뉴 글자 */
+.sub-menu li {
+    font-size: 15px;
+    color: #855e4fc2;
+    cursor: pointer;
+    /* transition: color 0.2s; */
+	font-size: 16px;
+}
+
+.sub-menu li:hover {
+    color: #d62300;
+}
+
+
+
+/* 사진 */
+
+
+#body_layout .inner .pho-section{
+	margin-top: 100px;
+	display: flex;
+	gap: 25px;
+	width: 100%;
+	align-items: stretch;
+}
+
+
+
+
+
+/*큰사진*/
+#body_layout .inner .pho-section .bigpho{
+	width: auto;
+	height: 470px;
+	flex: 1;
+	overflow: hidden;
+
+}
+
+#body_layout .inner .pho-section .bigpho img{
+	width: 100%;
+	height:100%;
+	object-fit: cover;
+	border-radius: 16px;
+	display: block;
+}
+
+/* 슬라이드  */
+
+.bigpho .swiper-pagination{
+	
+	/* bottom: 20px;  */
+	
+}
+
+
+.bigpho .swiper-pagination-bullet{
+    width: 8px; height: 8px;
+    border-radius: 4px;
+    background-color: #fff;
+    opacity: 0.5;
+    transition: width 0.3s, opacity 0.3s;
+}
+
+.bigpho .swiper-pagination-bullet-active{
+    width: 28px;
+    opacity: 1;
+}
+
+
+.bigpho .pause-btn{
+	
+    position: absolute;
+    left: 620px;
+    bottom: 7px;
+    z-index: 10;
+	border: none; 
+	background: none;
+	padding: 0;
+	font-size: 20px;
+	color: #fff;
+
+}
+
+
+/*작은사진 1*/
+
+
+#body_layout .inner .pho-section .smpho {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    gap: 20px;
+	width: 430px;
+    height: 470px;
+    justify-content: flex-start;
+}
+
+#body_layout .inner .pho-section .smpho .box1,
+#body_layout .inner .pho-section .smpho .box2 {
+    width: 430px;
+    height: 225px;
+    margin: 0;
+    padding: 0;
+	
+}
+
+#body_layout .inner .pho-section .smpho .box1{
+	position:relative;
+	display: flex;
+	flex-direction: column;
+	background-color: #e7b745;
+	border-radius: 30px;
+	overflow:hidden;
+	
+	
+}
+
+
+#body_layout .inner .pho-section .smpho .box1 .font1{
+	
+	color: rgb(242 235 222);
+	font-size: 30px;
+
+}
+
+
+
+
+
+#body_layout .inner .pho-section .smpho .box1 .font2{
+	margin: 0; /*p태그의 기본여백 제거*/
+}
+
+
+
+
+#body_layout .inner .pho-section .smpho .box1 img{
+	position:absolute;
+	top:50%;
+	transform: translateY(-50%);
+	right:-30px;
+	width: 250px;
+	height: 200px;
+	display: inline-block;
+}
+
+
+.text-box{
+
+    display: inline-block;
+    background-color: #472518;
+    border-radius: 20px;
+	width:fit-content;
+	padding: 7px 13px;
+	
+}
+
+
+#body_layout .inner .pho-section .smpho .box1 .text-box {
+    transform: translateY(30px);
+}
+
+
+
+.box1 .font1,
+.box1 .text-box{
+
+	margin-left: 30px;
+}
+
+
+
+
+
+
+
+
+/*작은사진 2*/
+
+
+
+
+#body_layout .inner .pho-section .smpho .box2{
+	display:flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background-color:#472518;
+	gap:0;
+	padding: 0%;
+	margin: 0%;
+
+}
+
+#body_layout .inner .pho-section .smpho .box2 p{
+
+	color:rgb(242, 235, 222);
+	font-size: 24px;
+	margin:0;
+	
+}
+
+#body_layout .inner .pho-section .smpho .box2 img{
+	display: inline-block;
+	transform: translateY(-5px);
+}
+
+
+
+
+
+
+
+/*공통부분*/
+#body_layout .inner .pho-section .smpho .box1,
+#body_layout .inner .pho-section .smpho .box2{
+
+	border-radius: 26px;
+	width: 430px;
+	height: 225px;
+	margin:0;
+	padding:0;
+
+}
+
+
+
+/* 광고영상 */
+
+.video .video-head {
+    display: flex;
+    justify-content: space-between; /*양 끝에 배치*/
+    align-items: center; /*세로 방향 가운데로 정렬*/
+
+}
+.video .video-head a{
+	color: #472518;
+	font-family: 'Juache', sans-serif;
+	font-size: 23px;
+}
+
+.video .video-head h2{
+	color: #472518;
+	font-size: 35px;
+}
+
+
+.video .play{
+	display: flex;
+	gap: 15px;
+	justify-content: center;
+}
+
+.video .play img{
+	width:460px;
+	height: 270px;
+	border-radius: 18px;
+	
+}
+
+.video .play p{
+	color: #472518;
+	font-family: 'Juache', sans-serif;
+	font-size: 24px;
+	text-align: center;
+}
+.go{
+
+
+}
+
+/* intro */
+
+/* intro */
+.intro .intro-head{
+	color: #472518;
+	font-size: 37px;
+}
+
+.intro .intro-mid{
+	display: flex;
+	gap: 16px;
+	justify-content: center;
+}
+
+.box3 p,
+.button{
+	margin: 14px 14px 0 14px;
+}
+
+.box3 p{
+	font-family: 'Juache';
+	color: #472518;
+	font-size: 14px;
+}
+
+/* 메뉴소개 버튼: 글자 정가운데 */
+.button{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.button p{
+	margin: 0 !important;            /* .box3 p의 여백이 버튼 안 글자에도 걸려서 제거 */
+	font-family: 'Juache';
+	color: #472518;
+	font-size: 14px !important; 
+}
+
+.duqor{
+	font-size: 26px !important;
+}
+
+/* 메뉴 둘러보기: 오른쪽 정렬 */
+.lit{
+	display: flex;
+	justify-content: flex-end;   /* 오른쪽으로 */
+	align-items: center;
+	gap: 10px;
+	margin: 20px 14px 0;
+}
+.lit p{
+	margin: 0;
+	font-size: 19px !important;
+}
+.z{
+	position: relative;
+	top: 10px;
+}
+.lit a{
+
+}
+
+/* 동그란 화살표 */
+.lit span{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background-color: #472518;
+	color: #fff;
+}
+.lit span::after{
+	content: "➜";
+	font-size: 18px;
+	position: relative;
+	top:-1px;
+	
+}
+
+/* 사진: 맨 아래 + 높이 조절 */
+.box3 img{
+	display: block;
+	width: 100%;
+	height: 230px;
+	object-fit: cover;
+	margin-top: auto;      /* 남는 공간을 위로 밀어서 사진을 맨 아래로 */
+}
+
+.deli{
+	background-color: #472518;
+	border-radius: 20px;
+	display: flex;
+	margin-top: 50px;
+	height: 150px;
+	position: relative;
+	padding: 10px ;
+	
+}
+
+
+.deli div{
+	position: absolute;
+	left: 300px;
+	top:40px
+}
+.deli p{
+	
+	color: #fff;
+	margin: 0%;
+}
+
+.deli p:first-child{
+	margin-bottom: 20px;
+}
+
+
+.deli a img{
+	position: absolute;
+	right: 240px;
+	top:45px;
+	width:450px;
+}
+
+
+
+/* news */
+
+/* news */
+.news h2{
+	color: #472518;
+}
+
+.news-section{
+	display: flex;
+	gap: 16px;
+	justify-content: center;
+}
+
+/* 왼쪽 두 박스를 세로로 쌓기 */
+.sect1-wrap{
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* 두 박스 높이를 합쳐서 오른쪽 박스(470px)와 맞추기 */
+.sect1-wrap .box4{
+	flex: 1;
+	
+}
+
+.box4 p{
+	padding: 15px;
+	color: #472518;
+	font-size: 25px;
+}
+
+.box3 p{
+	
+	color: #472518;
+	font-size: 25px;
+}
+
+/* phone */
+
+.phone .bg{
+	background-color: #dcd3c6;
+	border-radius: 20px;
+	width: 100%;
+	height: 380px;
+	margin-top: 45px;
+	overflow: hidden;
+	position: relative;
+	
+}
+
+.phone .phone-img{
+	position: absolute;
+	display: flex;
+	left: 80px;
+	width: 540px;
+	height: 500px;
+}
+
+.phone .b{
+	position: absolute;
+	right: 280px;
+	top:30px;
+	font-size: 33px !important;
+	
+}
+
+
+.phone .b span{
+	color: #d62300;
+}
+
+.phone .c{
+	display: flex;
+	flex-direction: row;
+	position: absolute;
+	gap: 10px;
+	right: 382px;
+	top:100px;
+	margin-top: 50px;
+	
+	
+	
+	
+}
+
+
+
+.d{
+	background-color: #472518;
+	border-radius: 10px;
+	padding: 0 7px 0 7px;
+	margin: 0;
+}
+.d p{
+	color: #fff;
+	margin: 8px;
+
+}
+
+.phone .down-one{
+	position: absolute;
+	right: 700px;
+	top: 225px;
+}
+
+.phone .down-two{
+	display: flex;
+	position: absolute;
+	gap: 10px;
+	width: 150px;
+	flex-direction: column;
+	right: 535px;
+	top: 227px;
+}
+
+/* ===== 맨 위로 버튼 ===== */
+
+/* 동그라미 버튼 */
+.top-btn{
+	position: fixed;          /* 화면 기준 고정 */
+	right: 30px;              /* 오른쪽에서 30px */
+	bottom: 30px;             /* 아래에서 30px */
+	z-index: 999;             /* 다른 요소들보다 위에 */
+
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	background-color: rgba(255, 252, 248, 0.6);   /* 살짝 투명한 흰색 */
+	border: 1px solid #e4d7c8;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+	cursor: pointer;
+
+	/* 화살표를 정가운데로 */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	/* 처음엔 숨김 */
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s, visibility 0.3s, background-color 0.3s;
+}
+
+/* 스크롤 내리면 JS가 .show를 붙임 → 보이기 */
+.top-btn.show{
+	opacity: 1;
+	visibility: visible;
+}
+
+/* 마우스 올리면 진해지기 */
+.top-btn:hover{
+	background-color: #fff;
+}
+
+/* 화살표 이미지 */
+.top-btn img{
+	display: block;
+	width: 26px;
+	height: 26px;
+	object-fit: contain;
+	animation: arrowUp 5s linear infinite;   /* 5초마다 반복 */
+}
+
+/* 화살표가 아래에서 올라오며 나타나는 애니메이션 */
+@keyframes arrowUp{
+	0%   { transform: translateY(8px); opacity: 0; }   /* 아래에 숨어 있다가 */
+	15%  { transform: translateY(0);   opacity: 1; }   /* 올라오면서 나타남 */
+	100% { transform: translateY(0);   opacity: 1; }   /* 나머지 시간은 멈춤 */
+}
+
+
+/*footer*/
+.foot-layout{
+	width: 100%;
+	
+	background-color: #fff;
+	margin-top: 70px;
+	padding: 0;
+	height: 200px;
+}
+
+
+.foot-layout .inner{
+	display: flex;
+	position: relative;
+}
+.foot-layout .inner .logo{
+	position: absolute;
+	top:80px;
+
+}
+
+
+.foot-layout .inner .footer-first ul{
+	position: absolute;
+	left: 15%;
+	list-style: none;
+	display: flex;
+	gap:120px;
+	top:25px;
+	
+	
+}
+
+
+.foot-layout .inner .footer-first ul li a{
+	color: #a6938b;
+	font-size: 13px;
+}
+
+.footer-second{
+	position: absolute;
+	left: 245px;
+	top:80px;
+}
+
+.footer-second p{
+	font-size: 13px;
+	color: #a6938b;
+	margin: 0;
+	
+}
+
+.footer-last{
+	position: absolute;
+	right: 0;
+	top:100px;
+}
+
+.click-event{
+	color: #492e23c9 !important;
+	text-decoration: underline solid;
+}
+
+.recrut{
+	background-color: #472518;
+	border-radius: 20px;
+	position: relative;
+	bottom: 2px;
+}
+.recrut a{
+	display: inline-flex;     /* inline-block → inline-flex */
+	align-items: center;      /* 글자와 아이콘 세로 가운데 */
+	gap: 6px;                 /* 글자와 아이콘 사이 간격 */
+	padding: 6px 12px;        /* 상하 6px, 좌우 12px */
+	line-height: 1;           /* 줄 높이 때문에 생기는 여분 제거 */
+	color: #dcd3c6;
+}
+
+.recrut a img{
+	display: block;
+	width: 18px;              /* 아이콘 크기는 원하는 대로 */
+	height: 18px;
+	/* position, top 삭제 */
+}
+
+/* sns 이미지 */
+.footer-last{
+	display: flex;
+	align-items: center;
+
+	gap:19px;
+}
+
+.footer-last img{
+	height: 30px;
+	width: 30px;
+	margin-top: 13px;
+	position: relative;
+	left:-10px;
+}
+
+.canada{
+	border-left: 1px solid #dcd3c6;
+	padding-left: 10px;
+}
+
+
+
+
+/* 스와이퍼가 박스를 꽉 채우게 */
+.why .why-swiper{
+	width: 100%;
+	height: 100%;
+}
+
+/* 슬라이드 안을 세로로 쌓고, 사진은 맨 아래로 */
+.why .swiper-slide{
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background-color: #fff;
+}
+
+/* 가운데 제목 */
+.why .why-title{
+	text-align: center;
+	margin-top: 70px;          /* 위에 점들 들어갈 자리 */
+	line-height: 1.4;
+}
+
+/* 점(pagination)을 위쪽으로 */
+.why .swiper-pagination{
+	top: 30px;
+	bottom: auto;
+}
+
+.why .swiper-pagination-bullet{
+	width: 8px;
+	height: 8px;
+	border-radius: 4px;
+	background-color: #ccc;
+	opacity: 1;
+	transition: width 0.3s;
+}
+
+.why .swiper-pagination-bullet-active{
+	width: 28px;
+	background-color: #472518;
+}
+
+.why .why-swiper .swiper-pagination{
+	top: 30px !important;
+	bottom: auto !important;
+}
+
+/* 폰 전체 묶음: 기존 폰 이미지 자리 */
+.phone-wrap{
+	position: absolute;
+	left: 80px;
+	top: 0;
+	width: 540px;
+	height: 500px;
+}
+
+/* 폰 프레임: 화면 위에 덮기 */
+.phone .phone-img{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 2;
+}
+
+/* 폰 화면 영역: 프레임의 검은 화면 자리에 맞추기 */
+.phone-screen{
+	--h: 440px;                 /* 화면 높이 (아래 애니메이션에서도 사용) */
+	position: absolute;
+	top: 40px;                  /* ↓ 이 4개 숫자를 프레임에 맞게 조절 */
+	left: 150px;
+	width: 240px;
+	height: var(--h);
+	border-radius: 30px;
+	overflow: hidden;           /* 화면 밖은 안 보이게 */
+	z-index: 1;
+	background-color: #fff;
+}
+
+/* 3장을 가로로 나란히 */
+.screen-track{
+	display: flex;
+	width: 300%;
+	height: 100%;
+	animation: slideX 5s infinite;
+}
+
+.screen{
+	width: calc(100% / 3);
+	height: 100%;
+	overflow: hidden;
+}
+
+.scr{
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.scr1{ animation: scroll1 5s infinite; }
+.scr2{ animation: scroll2 5s infinite; }
+.scr3{ animation: scroll3 5s infinite; }
+
+/* ===== 애니메이션 ===== */
+
+/* 화면 넘기기 (왼쪽으로) */
+@keyframes slideX{
+	0%, 31%   { transform: translateX(0); }          /* 1번 화면 */
+	37%, 68%  { transform: translateX(-33.333%); }   /* 2번 화면 */
+	74%, 100% { transform: translateX(-66.666%); }   /* 3번 화면 */
+}
+
+/* 1번 스크롤 */
+@keyframes scroll1{
+	0%, 6%    { transform: translateY(0); }
+	25%, 50%  { transform: translateY(calc(-100% + var(--h))); }   /* 맨 아래까지 */
+	51%, 100% { transform: translateY(0); }   /* 안 보일 때 몰래 위로 되돌리기 */
+}
+
+/* 2번 스크롤 */
+@keyframes scroll2{
+	0%, 43%   { transform: translateY(0); }
+	62%, 85%  { transform: translateY(calc(-100% + var(--h))); }
+	86%, 100% { transform: translateY(0); }
+}
+
+/* 3번 스크롤 */
+@keyframes scroll3{
+	0%, 80%   { transform: translateY(0); }
+	94%, 100% { transform: translateY(calc(-100% + var(--h))); }
+}
+
+.phone-screen{
+	z-index: 3;      /* 1 → 3 : 흰 화면 위에 덮기 */
+	top:57px;
+}
